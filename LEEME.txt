@@ -1,0 +1,48 @@
+RUTAPRO - PROTOTIPO AVANZADO PARA ANDROID (PWA)
+
+INSTALACIÓN DESDE EL MÓVIL
+1. Descarga rutapro-final.zip y descomprímelo con Archivos.
+2. Necesitas publicar la carpeta rutapro en una dirección HTTPS. No se puede instalar directamente desde el ZIP porque Chrome exige HTTPS para instalar una PWA.
+3. Método recomendado: GitHub Pages desde Chrome en modo escritorio:
+   a) Entra en https://github.com y crea una cuenta/inicia sesión.
+   b) Crea un repositorio nuevo, por ejemplo rutapro, público.
+   c) En el repositorio pulsa Add file > Upload files.
+   d) Sube TODOS los archivos de esta carpeta (index.html, app.js, style.css, manifest.json, sw.js, icon.svg). No subas el ZIP como único archivo.
+   e) Pulsa Commit changes.
+   f) En Settings > Pages, en Build and deployment elige Deploy from a branch; Branch: main; folder: /(root); Save.
+   g) Espera a que GitHub Pages publique la web. La dirección será https://TUUSUARIO.github.io/rutapro/
+4. Abre esa dirección en Chrome Android. Menú ⋮ > Instalar aplicación (o Añadir a pantalla de inicio).
+5. Abre RutaPro desde el icono. Permite cámara y ubicación cuando las solicite.
+
+FUNCIONES INCLUIDAS
+- Registro de paquetes con código, cliente, teléfono, dirección, CP, localidad, notas y fotos.
+- Escaneo de código de barras si BarcodeDetector está disponible en el navegador; entrada manual como alternativa.
+- OCR de foto con Tesseract.js (requiere descargar el motor/idiomas la primera vez y conexión; la lectura es orientativa y no rellena automáticamente los campos).
+- Geocodificación de dirección con Nominatim/OpenStreetMap.
+- Mapa Leaflet, marcadores arrastrables y guardado de coordenadas corregidas.
+- Memoria local de coordenadas por dirección + CP + localidad, aunque cambie el destinatario.
+- Estados de entrega, justificante fotográfico, búsqueda, filtros e historial.
+- Base de datos IndexedDB del navegador para almacenar bastantes paquetes y fotos.
+- Exportación JSON de respaldo.
+
+LIMITACIONES IMPORTANTES
+- Esto NO es una app nativa APK ni un sistema de producción certificado.
+- La ubicación sugerida por geocodificación no garantiza portal/piso exactos. Verifica cada punto. Si la dirección es ambigua, no se debe confiar en el pin.
+- El mapa base y geocodificación necesitan Internet. La app y los datos guardados se pueden abrir offline, pero NO incluye mapas offline descargados.
+- El orden de ruta actual es una heurística de vecino más cercano por distancia en línea recta. No considera carreteras, tráfico, sentidos, restricciones, horarios ni optimización real de 170 paradas.
+- La lectura OCR necesita conexión para cargar Tesseract/idiomas; debe revisarse visualmente.
+- La disponibilidad del escáner BarcodeDetector varía por navegador y dispositivo.
+- El almacenamiento es local a ese navegador/dispositivo. No sincroniza ni restaura automáticamente si se pierde el móvil o se borran los datos. Exporta copias con frecuencia.
+- Los datos de destinatarios y fotografías son datos personales. No uses datos reales de clientes hasta añadir controles de seguridad, cifrado, retención y revisar las obligaciones de protección de datos. El repositorio público contiene el código, NO subas datos de reparto.
+- Las fotos consumen almacenamiento; reduce su resolución/tamaño antes de jornadas grandes si el navegador se queda sin espacio.
+
+CSV
+La importación admite encabezados como codigo,cliente,direccion,cp,localidad,notas. El parser básico espera valores separados por comas; para nombres/direcciones con comas, conviene registrar manualmente o adaptar el importador.
+
+PRÓXIMAS MEJORAS PARA PRODUCCIÓN
+- OCR estructurado que proponga por separado destinatario, dirección y tracking.
+- Motor de rutas por carreteras con matriz de tiempos y tráfico.
+- Mapas offline por zonas.
+- Cifrado, autenticación local y copias cifradas.
+- Detección de duplicados y control de etiquetas.
+- Pruebas reales de carga con 200+ paquetes y fotos.

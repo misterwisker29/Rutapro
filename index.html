@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14251d"><meta name="description" content="Organiza tus paquetes y rutas de reparto">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>RutaPro</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="brand"><div class="logo">RP</div><div><h1>RutaPro</h1><small>Tu jornada, bajo control</small></div></div><button id="installBtn" class="install" hidden>Instalar</button></header>
+<main>
+<section class="stats">
+<div><b id="total">0</b><span>Paquetes</span></div><div><b id="done">0</b><span>Entregados</span></div><div><b id="pending">0</b><span>Pendientes</span></div><div><b id="issues">0</b><span>Incidencias</span></div>
+</section>
+<nav><button class="tab active" data-tab="home">Inicio</button><button class="tab" data-tab="packages">Paquetes</button><button class="tab" data-tab="mapPanel">Mapa</button><button class="tab" data-tab="history">Historial</button></nav>
+<section id="home" class="panel">
+<div class="hero"><h2>Tu reparto de hoy</h2><p>Registra paquetes, revisa las direcciones y organiza tu recorrido.</p><div class="heroActions"><button class="primary" id="addHome">＋ Añadir paquete</button><button id="mapHome">Ver mapa</button></div></div>
+<div class="sectionHead"><h3>Resumen de ruta</h3><button id="routeHome">Calcular orden</button></div>
+<p class="hint" id="routeSummary">Añade paquetes y confirma sus ubicaciones para preparar la ruta.</p>
+<div class="sectionHead"><h3>Entregas pendientes</h3><button id="allPackages">Ver todas</button></div><div id="homeList"></div>
+<div class="privacyNote">Tus paquetes y fotografías se guardan en este dispositivo. Protege el móvil y no compartas los datos de acceso.</div>
+</section>
+<section id="packages" class="panel hidden">
+<div class="actions"><button class="primary" id="newPackage">＋ Añadir paquete</button><button id="importBtn">Importar CSV</button><input id="csvInput" type="file" accept=".csv,text/csv" hidden></div>
+<input id="search" placeholder="Buscar código, cliente, dirección o nota…">
+<div class="filters"><select id="statusFilter"><option value="all">Todos los estados</option><option value="pending">Pendientes</option><option value="done">Entregados</option><option value="absent">Ausente</option><option value="issue">Incidencia</option></select><select id="sortFilter"><option value="route">Orden de ruta</option><option value="new">Más recientes</option><option value="name">Nombre</option><option value="zone">Localidad</option></select></div>
+<div id="packageList"></div>
+</section>
+<section id="mapPanel" class="panel hidden">
+<p class="hint">Los marcadores se pueden arrastrar. Después pulsa «Guardar corrección» en el globo. La ubicación guardada se reutiliza para la misma dirección y código postal, aunque cambie el destinatario.</p>
+<div class="mapTools"><button id="locate">Mi ubicación</button><button id="fitMap">Ver todos</button><button class="primary" id="optimize">Calcular ruta</button></div>
+<div id="map"></div><p class="hint">La posición sugerida por una dirección debe comprobarse siempre. El mapa base necesita conexión a Internet.</p>
+</section>
+<section id="history" class="panel hidden">
+<div class="actions"><button class="primary" id="closeDay">Cerrar jornada y guardar resumen</button><button id="exportData">Exportar copia</button></div>
+<div id="historyList"></div>
+</section>
+</main>
+<nav class="bottom"><button data-tab="home">⌂<small>Inicio</small></button><button id="bottomAdd">＋<small>Añadir</small></button><button data-tab="mapPanel">⌖<small>Mapa</small></button><button data-tab="packages">▤<small>Paquetes</small></button></nav>
+
+<dialog id="editor"><form id="packageForm">
+<div class="modalHead"><h2 id="formTitle">Nuevo paquete</h2><button type="button" class="x" id="closeEditor">✕</button></div>
+<label>Código de barras / seguimiento<div class="inline"><input id="code" autocomplete="off" placeholder="Escanea o escribe el código"><button type="button" id="scanBtn">Escanear</button></div></label>
+<label>Nombre del destinatario<input id="customer"></label><label>Teléfono (opcional)<input id="phone" inputmode="tel"></label>
+<label>Dirección, número, piso y puerta<input id="address" required placeholder="Ej. Calle Mayor, 12, 2.º B"></label>
+<div class="two"><label>Código postal<input id="postal" inputmode="numeric"></label><label>Localidad<input id="city" required></label></div>
+<label>Provincia<input id="province" value="España"></label><label>Notas / instrucciones<textarea id="notes" rows="2" placeholder="Horario, portal, referencias…"></textarea></label>
+<label>Foto de etiqueta<input id="labelPhoto" type="file" accept="image/*" capture="environment"></label><label>Foto de nota / albarán<input id="notePhoto" type="file" accept="image/*" capture="environment"></label>
+<div class="actions"><button type="button" id="ocrBtn">Leer texto de las fotos (OCR)</button><span id="ocrStatus" class="hint"></span></div>
+<label>Texto leído (puedes copiarlo y corregir los campos)<textarea id="ocrText" rows="3" placeholder="El texto reconocido aparecerá aquí"></textarea></label>
+<h3>Ubicación en el mapa</h3><div class="two"><label>Latitud<input id="lat" inputmode="decimal" placeholder="Se obtiene al buscar"></label><label>Longitud<input id="lng" inputmode="decimal" placeholder="Se obtiene al buscar"></label></div>
+<div class="actions"><button type="button" id="geocodeBtn">Buscar dirección</button><button type="button" id="previewPin">Ver punto en mapa</button></div>
+<p id="locationStatus" class="hint">Comprueba siempre que el punto corresponde al portal correcto. Puedes corregirlo arrastrando el marcador en el mapa principal.</p>
+<div class="modalActions"><button type="button" id="cancelEditor">Cancelar</button><button class="primary" type="submit">Guardar paquete</button></div>
+</form></dialog>
+<dialog id="detail"><div id="detailBody"></div><div class="modalActions"><button id="editDetail">Editar</button><button id="navigateDetail" class="primary">Navegar</button><button id="closeDetail">Cerrar</button></div></dialog>
+<dialog id="scanner"><div class="modalHead"><h2>Escanear código</h2><button type="button" id="closeScanner" class="x">✕</button></div><video id="scannerVideo" playsinline></video><p class="hint">Coloca el código dentro de la imagen. Si tu navegador no admite el lector, escribe el número manualmente.</p></dialog>
+<div id="toast" role="status"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body></html>

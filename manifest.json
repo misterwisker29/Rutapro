@@ -1,0 +1,19 @@
+{
+  "name": "RutaPro - Gestor de reparto",
+  "short_name": "RutaPro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f2",
+  "theme_color": "#14251d",
+  "description": "Gestión local de paquetes y rutas de reparto",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
