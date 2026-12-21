@@ -1,48 +1,37 @@
-RUTAPRO - PROTOTIPO AVANZADO PARA ANDROID (PWA)
+RUTAPRO V2 · BASE DE DESARROLLO
 
-INSTALACIÓN DESDE EL MÓVIL
-1. Descarga rutapro-final.zip y descomprímelo con Archivos.
-2. Necesitas publicar la carpeta rutapro en una dirección HTTPS. No se puede instalar directamente desde el ZIP porque Chrome exige HTTPS para instalar una PWA.
-3. Método recomendado: GitHub Pages desde Chrome en modo escritorio:
-   a) Entra en https://github.com y crea una cuenta/inicia sesión.
-   b) Crea un repositorio nuevo, por ejemplo rutapro, público.
-   c) En el repositorio pulsa Add file > Upload files.
-   d) Sube TODOS los archivos de esta carpeta (index.html, app.js, style.css, manifest.json, sw.js, icon.svg). No subas el ZIP como único archivo.
-   e) Pulsa Commit changes.
-   f) En Settings > Pages, en Build and deployment elige Deploy from a branch; Branch: main; folder: /(root); Save.
-   g) Espera a que GitHub Pages publique la web. La dirección será https://TUUSUARIO.github.io/rutapro/
-4. Abre esa dirección en Chrome Android. Menú ⋮ > Instalar aplicación (o Añadir a pantalla de inicio).
-5. Abre RutaPro desde el icono. Permite cámara y ubicación cuando las solicite.
+Esta es una nueva iteración de RutaPro basada en el prototipo anterior. Está pensada para instalarse como PWA desde una dirección HTTPS (por ejemplo, GitHub Pages) y utilizarse desde Android.
 
-FUNCIONES INCLUIDAS
-- Registro de paquetes con código, cliente, teléfono, dirección, CP, localidad, notas y fotos.
-- Escaneo de código de barras si BarcodeDetector está disponible en el navegador; entrada manual como alternativa.
-- OCR de foto con Tesseract.js (requiere descargar el motor/idiomas la primera vez y conexión; la lectura es orientativa y no rellena automáticamente los campos).
-- Geocodificación de dirección con Nominatim/OpenStreetMap.
-- Mapa Leaflet, marcadores arrastrables y guardado de coordenadas corregidas.
-- Memoria local de coordenadas por dirección + CP + localidad, aunque cambie el destinatario.
-- Estados de entrega, justificante fotográfico, búsqueda, filtros e historial.
-- Base de datos IndexedDB del navegador para almacenar bastantes paquetes y fotos.
-- Exportación JSON de respaldo.
+MEJORAS DE ESTA ITERACIÓN
+- Interfaz oscura futurista con acentos cian, azul y morado.
+- Resumen de paquetes, entregados, pendientes e incidencias.
+- Paquetes agrupados visualmente por dirección en la pantalla de mapa: una parada puede contener varios paquetes.
+- Tarjetas horizontales de paradas para seleccionar una dirección y consultar los paquetes que contiene.
+- Marcadores agrupados por dirección; se pueden mover y guardar las coordenadas corregidas.
+- Orden orientativo de paradas agrupadas mediante proximidad en línea recta.
+- Sugerencias de direcciones mediante Photon (OpenStreetMap). La aplicación muestra coincidencias y exige que el usuario seleccione una; no acepta automáticamente una coincidencia dudosa.
+- Apertura de navegación en Google Maps mediante Maps URLs, sin integrar todavía las API de pago de Google.
+- Conserva alta/edición de paquetes, fotos, OCR orientativo, estados, justificantes, escáner compatible, historial y exportación JSON del prototipo.
 
-LIMITACIONES IMPORTANTES
-- Esto NO es una app nativa APK ni un sistema de producción certificado.
-- La ubicación sugerida por geocodificación no garantiza portal/piso exactos. Verifica cada punto. Si la dirección es ambigua, no se debe confiar en el pin.
-- El mapa base y geocodificación necesitan Internet. La app y los datos guardados se pueden abrir offline, pero NO incluye mapas offline descargados.
-- El orden de ruta actual es una heurística de vecino más cercano por distancia en línea recta. No considera carreteras, tráfico, sentidos, restricciones, horarios ni optimización real de 170 paradas.
-- La lectura OCR necesita conexión para cargar Tesseract/idiomas; debe revisarse visualmente.
-- La disponibilidad del escáner BarcodeDetector varía por navegador y dispositivo.
-- El almacenamiento es local a ese navegador/dispositivo. No sincroniza ni restaura automáticamente si se pierde el móvil o se borran los datos. Exporta copias con frecuencia.
-- Los datos de destinatarios y fotografías son datos personales. No uses datos reales de clientes hasta añadir controles de seguridad, cifrado, retención y revisar las obligaciones de protección de datos. El repositorio público contiene el código, NO subas datos de reparto.
-- Las fotos consumen almacenamiento; reduce su resolución/tamaño antes de jornadas grandes si el navegador se queda sin espacio.
+IMPORTANTE: QUÉ NO ESTÁ TERMINADO
+- La integración de Google Places/Autocomplete, Geocoding y Routes todavía no está configurada. Requiere crear el proyecto Google Cloud, activar APIs, configurar facturación y restringir las claves. No introduzcas todavía claves en este proyecto.
+- Photon no es Google Maps y sus resultados dependen de la cobertura de OpenStreetMap. Comprueba siempre calle, número y pin en el mapa.
+- El cálculo actual es una aproximación por distancia en línea recta. NO es un optimizador de carreteras, no calcula tiempos fiables y no incluye tráfico real. No debe utilizarse como orden definitivo de trabajo sin revisión.
+- El mapa base usa OpenStreetMap y necesita Internet. No hay mapas offline descargables.
+- El OCR reconoce texto de forma orientativa; no estructura automáticamente todas las filas de un albarán ni sustituye la revisión manual.
+- La capacidad para 170–200 paquetes debe validarse con pruebas reales, especialmente al adjuntar muchas fotos. No se garantiza aún rendimiento de producción.
+- Los datos se guardan localmente en el navegador. No hay sincronización entre móviles ni cifrado integral/PIN implementado.
+- No introduzcas datos reales de clientes hasta completar medidas de seguridad, privacidad, copias de seguridad y pruebas. Nunca subas datos de reparto al repositorio público.
 
-CSV
-La importación admite encabezados como codigo,cliente,direccion,cp,localidad,notas. El parser básico espera valores separados por comas; para nombres/direcciones con comas, conviene registrar manualmente o adaptar el importador.
+INSTALACIÓN
+1. Sube el contenido de esta carpeta a la raíz del repositorio GitHub Pages que ya creaste, sustituyendo los archivos de la versión anterior.
+2. Mantén activada la publicación desde la rama principal y carpeta raíz (o la rama/carpeta que ya tengas configurada).
+3. Abre la URL de GitHub Pages en Chrome Android. Si aparece la versión anterior, fuerza la actualización o borra los datos/caché del sitio antes de instalar de nuevo.
+4. Instala desde el menú de Chrome: «Instalar aplicación» o «Añadir a pantalla de inicio».
 
-PRÓXIMAS MEJORAS PARA PRODUCCIÓN
-- OCR estructurado que proponga por separado destinatario, dirección y tracking.
-- Motor de rutas por carreteras con matriz de tiempos y tráfico.
-- Mapas offline por zonas.
-- Cifrado, autenticación local y copias cifradas.
-- Detección de duplicados y control de etiquetas.
-- Pruebas reales de carga con 200+ paquetes y fotos.
+PRÓXIMAS FASES
+1. Confirmar el funcionamiento de esta base en el móvil y corregir errores.
+2. Integrar Google Places y Geocoding con cuotas, restricciones y protección de claves.
+3. Integrar Routes/Distance Matrix para optimización real por carreteras, con modo automático y orden manual de localidades.
+4. Mejorar OCR de hojas con varias filas, importación de datos y control de carga.
+5. Añadir PIN/biometría, copias cifradas, importación/restauración y pruebas de carga con 200+ paquetes.
